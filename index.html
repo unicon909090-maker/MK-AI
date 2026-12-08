@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MK AI</title>
+<style>body{font:16px system-ui;max-width:720px;margin:40px auto;padding:0 16px}textarea{width:100%;min-height:90px}button{padding:12px 24px;margin-top:8px}pre{white-space:pre-wrap;background:#f2f2f2;padding:16px}</style>
+<h1>MK AI</h1><p>Backend URL ও chat API ব্যবহার করে কথা বলো।</p>
+<label>Backend URL <input id="url" value="http://localhost:8000" style="width:100%"></label>
+<textarea id="q" placeholder="তোমার প্রশ্ন লেখো"></textarea><button id="send">পাঠাও</button><pre id="out">উত্তর এখানে দেখাবে</pre>
+<script>
+document.getElementById('send').onclick=async()=>{const out=document.getElementById('out');out.textContent='অপেক্ষা করো...';try{const r=await fetch(document.getElementById('url').value.replace(/\/$/, '')+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:document.getElementById('q').value})});const d=await r.json();out.textContent=d.reply||d.detail||'উত্তর পাওয়া যায়নি'}catch(e){out.textContent='Backend সংযোগ হয়নি'}};
+</script></html>
